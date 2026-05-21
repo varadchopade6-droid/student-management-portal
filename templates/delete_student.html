@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Student | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Student Delete</p>
+    <h1>Delete Student</h1>
+    <p class="hero-text">Enter a roll number to delete the matching student record from SQLite.</p>
+
+    {% if success_message %}
+        <div class="message success" role="status">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    {% if errors %}
+        <div class="message error" role="alert">
+            <strong>Please fix the following:</strong>
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="student-form" method="post" action="{{ url_for('delete_student_page') }}">
+        <div class="form-field">
+            <label for="roll">Roll Number</label>
+            <input
+                id="roll"
+                name="roll"
+                type="number"
+                min="1"
+                inputmode="numeric"
+                value="{{ form_data.roll }}"
+                placeholder="Example: 101"
+                required
+            >
+        </div>
+
+        <div class="button-row">
+            <button class="button button-danger" type="submit">Delete Student</button>
+            <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+        </div>
+    </form>
+
+    {% if deleted_student %}
+        <div class="saved-student">
+            <h2>Deleted Record</h2>
+            <p><strong>Roll:</strong> {{ deleted_student.roll }}</p>
+            <p><strong>Name:</strong> {{ deleted_student.name }}</p>
+            <div class="mini-table">
+                {% for subject, mark in deleted_student.marks.items() %}
+                    <div><span>{{ subject }}</span><strong>{{ mark }}</strong></div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

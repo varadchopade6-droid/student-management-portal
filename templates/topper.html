@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Topper | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Class Report</p>
+    <h1>Topper Student</h1>
+    <p class="hero-text">The student with the highest percentage is shown below.</p>
+
+    {% if topper %}
+        <div class="saved-student highlight-card">
+            <h2>{{ topper.name }}</h2>
+            <p><strong>Roll:</strong> {{ topper.roll }}</p>
+            <div class="mini-table">
+                {% for subject, mark in topper.marks.items() %}
+                    <div><span>{{ subject }}</span><strong>{{ mark }}</strong></div>
+                {% endfor %}
+            </div>
+            <p><strong>Total:</strong> {{ topper.result.total }}</p>
+            <p><strong>Percentage:</strong> {{ topper.result.percentage }}%</p>
+            <p><strong>Grade:</strong> {{ topper.result.grade }}</p>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <strong>No students found.</strong>
+            <p>Add student records before viewing the topper.</p>
+        </div>
+    {% endif %}
+
+    <div class="button-row">
+        <a class="button" href="{{ url_for('view_students_page') }}">View All Students</a>
+        <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

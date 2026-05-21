@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Class Average | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Class Report</p>
+    <h1>Class Average</h1>
+    <p class="hero-text">This page shows the average percentage across all saved students.</p>
+
+    <div class="metric-card">
+        <span class="summary-label">Average Percentage</span>
+        <strong>{{ average_percentage }}%</strong>
+        <span class="summary-text">Calculated from {{ student_count }} student record{% if student_count != 1 %}s{% endif %}.</span>
+    </div>
+
+    {% if student_count == 0 %}
+        <div class="empty-state">
+            <strong>No students found.</strong>
+            <p>Add student records before viewing the class average.</p>
+        </div>
+    {% endif %}
+
+    <div class="button-row">
+        <a class="button" href="{{ url_for('view_students_page') }}">View All Students</a>
+        <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

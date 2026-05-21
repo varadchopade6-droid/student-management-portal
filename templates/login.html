@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Login | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel auth-panel">
+    <p class="eyebrow">Secure Access</p>
+    <h1>Login</h1>
+    <p class="hero-text">Use the default teacher login for testing: admin / admin123.</p>
+
+    {% if errors %}
+        <div class="message error" role="alert">
+            {% for error in errors %}
+                <p>{{ error }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form class="student-form" method="post" action="{{ url_for('login_page') }}">
+        <div class="form-field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="button-row">
+            <button class="button" type="submit">Login</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

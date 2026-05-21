@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Add Student | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Student Form</p>
+    <h1>Add Student</h1>
+    <p class="hero-text">
+        Enter subject-wise marks like Math: 85, Science: 90. You can also create an optional student login.
+    </p>
+
+    {% if success_message %}
+        <div class="message success" role="status">
+            {{ success_message }}
+        </div>
+    {% endif %}
+
+    {% if errors %}
+        <div class="message error" role="alert">
+            <strong>Please fix the following:</strong>
+            <ul>
+                {% for error in errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form class="student-form" method="post" action="{{ url_for('add_student_page') }}">
+        <div class="form-field">
+            <label for="roll">Roll Number</label>
+            <input
+                id="roll"
+                name="roll"
+                type="number"
+                min="1"
+                inputmode="numeric"
+                value="{{ form_data.roll }}"
+                placeholder="Example: 101"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="name">Student Name</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                value="{{ form_data.name }}"
+                placeholder="Example: Aarav Sharma"
+                required
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="marks">Subject-wise Marks</label>
+            <input
+                id="marks"
+                name="marks"
+                type="text"
+                value="{{ form_data.marks_value }}"
+                placeholder="Example: Math: 85, Science: 90"
+                required
+            >
+            <small>Use commas between subjects. Each mark must be from 0 to 100.</small>
+        </div>
+
+        <div class="form-field">
+            <label for="username">Student Username (optional)</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                value="{{ form_data.username }}"
+                placeholder="Example: student101"
+            >
+        </div>
+
+        <div class="form-field">
+            <label for="password">Student Password (optional)</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                value="{{ form_data.password }}"
+                placeholder="Set only if creating a student login"
+            >
+        </div>
+
+        <div class="button-row">
+            <button class="button" type="submit">Save Student</button>
+            <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+        </div>
+    </form>
+
+    {% if student %}
+        <div class="saved-student">
+            <h2>Saved Student</h2>
+            <p><strong>Roll:</strong> {{ student.roll }}</p>
+            <p><strong>Name:</strong> {{ student.name }}</p>
+            <div class="mini-table">
+                {% for subject, mark in student.marks.items() %}
+                    <div><span>{{ subject }}</span><strong>{{ mark }}</strong></div>
+                {% endfor %}
+            </div>
+            <p><strong>Percentage:</strong> {{ student.result.percentage }}%</p>
+            <p><strong>Grade:</strong> {{ student.result.grade }}</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

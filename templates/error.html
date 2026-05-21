@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Access Restricted | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Access Restricted</p>
+    <h1>Permission Required</h1>
+    <div class="message error">
+        {{ message }}
+    </div>
+    <div class="button-row">
+        <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

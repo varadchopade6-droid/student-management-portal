@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard | Student Management System{% endblock %}
+
+{% block content %}
+<section class="dashboard-hero">
+    <div>
+        <p class="eyebrow">Teacher Dashboard</p>
+        <h1>Student Management System</h1>
+        <p class="dashboard-description">
+            Manage students, review performance, and monitor class analytics from one role-protected portal.
+        </p>
+    </div>
+
+    <div class="summary-card">
+        <span class="summary-label">Class Average</span>
+        <strong>{{ analytics.average_percentage }}%</strong>
+        <span class="summary-text">{{ analytics.student_count }} student record{% if analytics.student_count != 1 %}s{% endif %}</span>
+    </div>
+</section>
+
+<section class="dashboard-section" aria-labelledby="student-actions-title">
+    <div class="section-heading">
+        <h2 id="student-actions-title">Student Actions</h2>
+        <p>Create, update, find, or remove student records.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <a class="dashboard-button" href="{{ url_for('add_student_page') }}">
+            <span>Add Student</span>
+            <small>Create a student and optional login</small>
+        </a>
+        <a class="dashboard-button" href="{{ url_for('search_student_page') }}">
+            <span>Search Student</span>
+            <small>Find by roll number</small>
+        </a>
+        <a class="dashboard-button" href="{{ url_for('update_student_page') }}">
+            <span>Update Student</span>
+            <small>Edit subject-wise marks</small>
+        </a>
+        <a class="dashboard-button danger" href="{{ url_for('delete_student_page') }}">
+            <span>Delete Student</span>
+            <small>Remove a record</small>
+        </a>
+    </div>
+</section>
+
+<section class="dashboard-section" aria-labelledby="reports-title">
+    <div class="section-heading">
+        <h2 id="reports-title">Reports</h2>
+        <p>Open detailed records and analytics.</p>
+    </div>
+
+    <div class="dashboard-grid reports-grid">
+        <a class="dashboard-button" href="{{ url_for('view_students_page') }}">
+            <span>View All Students</span>
+            <small>Table with grades and totals</small>
+        </a>
+        <a class="dashboard-button" href="{{ url_for('view_topper_page') }}">
+            <span>Topper</span>
+            <small>Highest percentage</small>
+        </a>
+        <a class="dashboard-button" href="{{ url_for('view_average_page') }}">
+            <span>Average</span>
+            <small>Class average score</small>
+        </a>
+        <a class="dashboard-button" href="{{ url_for('analytics_page') }}">
+            <span>Charts</span>
+            <small>Grade and subject trends</small>
+        </a>
+    </div>
+</section>
+
+<section class="dashboard-section" aria-labelledby="quick-analytics-title">
+    <div class="section-heading">
+        <h2 id="quick-analytics-title">Quick Analytics</h2>
+        <p>Lightweight CSS charts, no extra frontend dependency.</p>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Grade Distribution</h3>
+            {% for grade, count in analytics.grade_distribution.items() %}
+                <div class="bar-row">
+                    <span>{{ grade }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: {{ (count / analytics.student_count * 100) if analytics.student_count else 0 }}%"></div>
+                    </div>
+                    <strong>{{ count }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="chart-card">
+            <h3>Subject Averages</h3>
+            {% if analytics.subject_averages %}
+                {% for subject, average in analytics.subject_averages.items() %}
+                    <div class="bar-row">
+                        <span>{{ subject }}</span>
+                        <div class="bar-track">
+                            <div class="bar-fill alt" style="width: {{ average }}%"></div>
+                        </div>
+                        <strong>{{ average }}%</strong>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted-text">No subject data yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

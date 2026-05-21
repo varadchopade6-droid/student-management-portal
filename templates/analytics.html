@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics | Student Management System{% endblock %}
+
+{% block content %}
+<section class="wide-panel">
+    <p class="eyebrow">Analytics</p>
+    <h1>Class Performance</h1>
+    <p class="hero-text">Visual summaries for class average, topper, grades, and subject-wise performance.</p>
+
+    <div class="metric-grid">
+        <div class="metric-card">
+            <span class="summary-label">Students</span>
+            <strong>{{ analytics.student_count }}</strong>
+        </div>
+        <div class="metric-card">
+            <span class="summary-label">Class Average</span>
+            <strong>{{ analytics.average_percentage }}%</strong>
+        </div>
+        <div class="metric-card">
+            <span class="summary-label">Topper</span>
+            <strong>{% if analytics.topper %}{{ analytics.topper.name }}{% else %}None{% endif %}</strong>
+        </div>
+    </div>
+
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h2>Grade Distribution</h2>
+            {% for grade, count in analytics.grade_distribution.items() %}
+                <div class="bar-row">
+                    <span>{{ grade }}</span>
+                    <div class="bar-track">
+                        <div class="bar-fill" style="width: {{ (count / analytics.student_count * 100) if analytics.student_count else 0 }}%"></div>
+                    </div>
+                    <strong>{{ count }}</strong>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="chart-card">
+            <h2>Subject Performance</h2>
+            {% if analytics.subject_averages %}
+                {% for subject, average in analytics.subject_averages.items() %}
+                    <div class="bar-row">
+                        <span>{{ subject }}</span>
+                        <div class="bar-track">
+                            <div class="bar-fill alt" style="width: {{ average }}%"></div>
+                        </div>
+                        <strong>{{ average }}%</strong>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p class="muted-text">No subject data available.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

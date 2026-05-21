@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}All Students | Student Management System{% endblock %}
+
+{% block content %}
+<section class="wide-panel">
+    <p class="eyebrow">Student Records</p>
+    <h1>All Students</h1>
+    <p class="hero-text">Review every saved student record with total, percentage, and grade.</p>
+
+    {% if students %}
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Roll</th>
+                        <th>Name</th>
+                        <th>Marks</th>
+                        <th>Total</th>
+                        <th>Percentage</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>{{ student.roll }}</td>
+                            <td>{{ student.name }}</td>
+                            <td>
+                                {% for subject, mark in student.marks.items() %}
+                                    <span class="mark-chip">{{ subject }}: {{ mark }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>{{ student.result.total }}</td>
+                            <td>{{ student.result.percentage }}%</td>
+                            <td>{{ student.result.grade }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <strong>No students found.</strong>
+            <p>Add a student to start building the class record.</p>
+        </div>
+    {% endif %}
+
+    <div class="button-row">
+        <a class="button" href="{{ url_for('add_student_page') }}">Add Student</a>
+        <a class="button button-secondary" href="{{ url_for('home') }}">Back to Home</a>
+    </div>
+</section>
+{% endblock %}

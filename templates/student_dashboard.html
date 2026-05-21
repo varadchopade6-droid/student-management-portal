@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}My Record | Student Management System{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <p class="eyebrow">Student Dashboard</p>
+    <h1>My Record</h1>
+    <p class="hero-text">Students can view only their own result details.</p>
+
+    {% if student %}
+        <div class="saved-student highlight-card">
+            <h2>{{ student.name }}</h2>
+            <p><strong>Roll:</strong> {{ student.roll }}</p>
+            <div class="mini-table">
+                {% for subject, mark in student.marks.items() %}
+                    <div><span>{{ subject }}</span><strong>{{ mark }}</strong></div>
+                {% endfor %}
+            </div>
+            <p><strong>Total:</strong> {{ student.result.total }}</p>
+            <p><strong>Percentage:</strong> {{ student.result.percentage }}%</p>
+            <p><strong>Grade:</strong> {{ student.result.grade }}</p>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <strong>No linked student record found.</strong>
+            <p>Ask a teacher to link your login to a roll number.</p>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
